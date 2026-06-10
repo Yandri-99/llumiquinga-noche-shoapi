@@ -97,3 +97,14 @@ SIMPLE_JWT = {
 }
 
 CORS_ALLOW_ALL_ORIGINS = config('CORS_ALLOW_ALL_ORIGINS', default=False, cast=bool)
+
+# URL del frontend para armar enlaces en correos (recuperación de contraseña)
+FRONTEND_URL = config('FRONTEND_URL', default='http://localhost:3000')
+
+# config/settings.py  (agregar estas líneas)
+MEDIA_URL  = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+# Email configuration
+EMAIL_BACKEND = config('EMAIL_BACKEND', default='django.core.mail.backends.console.EmailBackend')
+DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='noreply@shopapi.com')
